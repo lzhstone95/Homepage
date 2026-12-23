@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Quantum Artificial Intelligence">
+  <defs>
+    <pattern id="a-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E1ECFA" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#F3F8FF"/>
+  <rect width="800" height="600" fill="url(#a-grid)"/>
+
+  <!-- orbit rings -->
+  <g fill="none" stroke="#A9CDF7" stroke-width="3">
+    <circle cx="400" cy="300" r="212" stroke-dasharray="8 12"/>
+    <ellipse cx="400" cy="300" rx="260" ry="120" transform="rotate(-30 400 300)" stroke="#C9E2FC"/>
+    <ellipse cx="400" cy="300" rx="260" ry="120" transform="rotate(30 400 300)" stroke="#C9E2FC"/>
+  </g>
+
+  <!-- quantum core -->
+  <circle cx="400" cy="300" r="112" fill="#EAF2FF"/>
+  <circle cx="400" cy="300" r="78" fill="#155EEF"/>
+  <circle cx="400" cy="300" r="38" fill="#FFFFFF"/>
+  <circle cx="400" cy="300" r="16" fill="#0B2E7E"/>
+
+  <!-- neural network layers -->
+  <g fill="none" stroke="#A9CDF7" stroke-width="2.5">
+    <path d="M160 240 L230 210"/>
+    <path d="M160 240 L230 300"/>
+    <path d="M160 300 L230 210"/>
+    <path d="M160 300 L230 300"/>
+    <path d="M160 300 L230 390"/>
+    <path d="M160 360 L230 300"/>
+    <path d="M160 360 L230 390"/>
+    <path d="M570 210 L640 240"/>
+    <path d="M570 300 L640 240"/>
+    <path d="M570 300 L640 300"/>
+    <path d="M570 390 L640 300"/>
+    <path d="M570 390 L640 360"/>
+  </g>
+  <g>
+    <circle cx="160" cy="240" r="15" fill="#1C7ED6"/>
+    <circle cx="160" cy="300" r="15" fill="#0B2E7E"/>
+    <circle cx="160" cy="360" r="15" fill="#3B82F6"/>
+    <circle cx="230" cy="210" r="12" fill="#3B82F6"/>
+    <circle cx="230" cy="300" r="12" fill="#155EEF"/>
+    <circle cx="230" cy="390" r="12" fill="#1C7ED6"/>
+
+    <circle cx="570" cy="210" r="12" fill="#3B82F6"/>
+    <circle cx="570" cy="300" r="12" fill="#155EEF"/>
+    <circle cx="570" cy="390" r="12" fill="#1C7ED6"/>
+    <circle cx="640" cy="240" r="15" fill="#1C7ED6"/>
+    <circle cx="640" cy="300" r="15" fill="#0B2E7E"/>
+    <circle cx="640" cy="360" r="15" fill="#3B82F6"/>
+  </g>
+
+  <!-- electrons -->
+  <circle cx="172" cy="182" r="11" fill="#155EEF"/>
+  <circle cx="628" cy="182" r="11" fill="#155EEF"/>
+  <circle cx="400" cy="88" r="9" fill="#1C7ED6"/>
+  <circle cx="400" cy="512" r="9" fill="#1C7ED6"/>
+
+  <!-- data accents -->
+  <g fill="#BBD4FF">
+    <rect x="96" y="430" width="78" height="12" rx="6"/>
+    <rect x="96" y="456" width="52" height="12" rx="6"/>
+    <rect x="626" y="430" width="78" height="12" rx="6"/>
+    <rect x="652" y="456" width="52" height="12" rx="6"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Quantum Information Security">
+  <defs>
+    <pattern id="s-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E1ECFA" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#F3F8FF"/>
+  <rect width="800" height="600" fill="url(#s-grid)"/>
+
+  <!-- shield halo -->
+  <path d="M400 96 L596 166 V312 C596 424 512 492 400 528 C288 492 204 424 204 312 V166 Z" fill="#EAF2FF"/>
+  <!-- shield body -->
+  <path d="M400 132 L556 188 V310 C556 402 488 458 400 490 C312 458 244 402 244 310 V188 Z" fill="#0B2E7E"/>
+  <!-- shield inner -->
+  <path d="M400 166 L522 210 V310 C522 382 470 426 400 454 C330 426 278 382 278 310 V210 Z" fill="#155EEF"/>
+
+  <!-- lock -->
+  <rect x="352" y="300" width="96" height="84" rx="14" fill="#FFFFFF"/>
+  <path d="M370 300 V272 C370 251 386 235 400 235 C414 235 430 251 430 272 V300" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="400" cy="336" r="11" fill="#155EEF"/>
+  <rect x="394" y="342" width="12" height="24" rx="5" fill="#155EEF"/>
+
+  <!-- qubit/digital dots around -->
+  <g>
+    <circle cx="176" cy="178" r="14" fill="#1C7ED6"/>
+    <circle cx="142" cy="260" r="8" fill="#A9CDF7"/>
+    <circle cx="210" cy="418" r="10" fill="#3B82F6"/>
+    <circle cx="624" cy="178" r="14" fill="#155EEF"/>
+    <circle cx="658" cy="260" r="8" fill="#A9CDF7"/>
+    <circle cx="590" cy="418" r="10" fill="#3B82F6"/>
+    <circle cx="136" cy="350" r="5" fill="#BBD4FF"/>
+    <circle cx="664" cy="350" r="5" fill="#BBD4FF"/>
+  </g>
+
+  <!-- key -->
+  <g transform="translate(560 340) rotate(-25)">
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+    <rect x="22" y="-5" width="82" height="10" rx="4" fill="#FFFFFF"/>
+    <rect x="74" y="5" width="10" height="20" rx="3" fill="#FFFFFF"/>
+    <rect x="94" y="5" width="10" height="16" rx="3" fill="#FFFFFF"/>
+  </g>
+
+  <!-- connection lines -->
+  <g fill="none" stroke="#A9CDF7" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 10">
+    <path d="M176 178 L244 210"/>
+    <path d="M624 178 L556 210"/>
+    <path d="M210 418 L300 440"/>
+    <path d="M590 418 L500 440"/>
+  </g>
+</svg>

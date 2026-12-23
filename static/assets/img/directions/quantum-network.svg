@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Quantum Communication Networks">
+  <defs>
+    <pattern id="n-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E1ECFA" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#F3F8FF"/>
+  <rect width="800" height="600" fill="url(#n-grid)"/>
+
+  <!-- outer ring -->
+  <circle cx="400" cy="300" r="228" fill="none" stroke="#DCE7F5" stroke-width="2" stroke-dasharray="6 10"/>
+  <circle cx="400" cy="300" r="164" fill="#EAF2FF"/>
+
+  <!-- links -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M190 300 L330 180 L480 240 L620 160" stroke="#A9CDF7" stroke-width="5"/>
+    <path d="M190 300 L340 420 L480 240 L490 430" stroke="#BBD4FF" stroke-width="4"/>
+    <path d="M330 180 L490 430" stroke="#C9E2FC" stroke-width="3" stroke-dasharray="10 12"/>
+    <path d="M620 160 L490 430" stroke="#BBD4FF" stroke-width="4"/>
+    <path d="M190 300 L340 420 L330 180" stroke="#A9CDF7" stroke-width="4"/>
+    <path d="M480 240 L490 430" stroke="#C9E2FC" stroke-width="3"/>
+    <path d="M400 300 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0" stroke="#3B82F6" stroke-width="3" stroke-dasharray="8 8"/>
+  </g>
+
+  <!-- nodes with halos -->
+  <g>
+    <circle cx="190" cy="300" r="52" fill="#EAF2FF"/>
+    <circle cx="190" cy="300" r="34" fill="#155EEF"/>
+    <circle cx="190" cy="300" r="12" fill="#FFFFFF"/>
+
+    <circle cx="330" cy="180" r="42" fill="#EAF2FF"/>
+    <circle cx="330" cy="180" r="27" fill="#1C7ED6"/>
+    <circle cx="330" cy="180" r="9" fill="#FFFFFF"/>
+
+    <circle cx="340" cy="420" r="42" fill="#EAF2FF"/>
+    <circle cx="340" cy="420" r="27" fill="#0B2E7E"/>
+    <circle cx="340" cy="420" r="9" fill="#FFFFFF"/>
+
+    <circle cx="480" cy="240" r="56" fill="#EAF2FF"/>
+    <circle cx="480" cy="240" r="38" fill="#155EEF"/>
+    <circle cx="480" cy="240" r="14" fill="#FFFFFF"/>
+
+    <circle cx="490" cy="430" r="34" fill="#EAF2FF"/>
+    <circle cx="490" cy="430" r="21" fill="#3B82F6"/>
+    <circle cx="490" cy="430" r="7" fill="#FFFFFF"/>
+
+    <circle cx="620" cy="160" r="44" fill="#EAF2FF"/>
+    <circle cx="620" cy="160" r="29" fill="#1C7ED6"/>
+    <circle cx="620" cy="160" r="10" fill="#FFFFFF"/>
+  </g>
+
+  <!-- entangled photon pairs -->
+  <g fill="none" stroke="#155EEF" stroke-width="3" stroke-linecap="round">
+    <path d="M142 500 C182 478 202 522 242 500"/>
+    <path d="M558 500 C598 478 618 522 658 500"/>
+  </g>
+  <circle cx="142" cy="500" r="7" fill="#155EEF"/>
+  <circle cx="242" cy="500" r="7" fill="#155EEF"/>
+  <circle cx="558" cy="500" r="7" fill="#155EEF"/>
+  <circle cx="658" cy="500" r="7" fill="#155EEF"/>
+
+  <!-- satellite/relay accent -->
+  <g transform="translate(680 380)">
+    <rect x="-16" y="-8" width="32" height="16" rx="5" fill="#0B2E7E"/>
+    <rect x="-34" y="-14" width="12" height="28" rx="3" fill="#3B82F6"/>
+    <rect x="22" y="-14" width="12" height="28" rx="3" fill="#3B82F6"/>
+  </g>
+</svg>

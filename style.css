@@ -1,15 +1,13 @@
 /* ========== CSS Variables ========== */
 :root {
-    /* 高级科技蓝色阶：深海军蓝 → 电光蓝 → 科技青 */
+    /* 高级科技蓝色阶：深海军蓝 → 电光蓝 → 浅天蓝（纯蓝系，无渐变） */
     --primary: #155eef;
     --primary-dark: #0b2e7e;
     --primary-deep: #061a45;
     --primary-mid: #3b82f6;
     --primary-light: #eaf2ff;
-    --accent: #0891b2;
-    --accent-light: #e0f7fc;
-    --grad-primary: linear-gradient(135deg, #061a45 0%, #0b2e7e 45%, #155eef 100%);
-    --grad-accent: linear-gradient(135deg, #155eef 0%, #0891b2 100%);
+    --accent: #1c7ed6;
+    --accent-light: #e6f3ff;
     --text-dark: #0e1f3d;
     --text-mid: #3e5473;
     --text-light: #6b82a3;
@@ -27,9 +25,7 @@
 html { scroll-behavior: smooth; }
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background:
-        radial-gradient(1200px 420px at 50% -140px, rgba(21,94,239,.09), transparent 70%),
-        var(--bg-page);
+    background: var(--bg-page);
     color: var(--text-dark);
     font-size: 15px;
     line-height: 1.7;
@@ -41,7 +37,7 @@ body {
 
 /* ========== Navigation ========== */
 #mainNav {
-    background: rgba(255,255,255,0.92);
+    background: rgba(255,255,255,0.94);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(21,94,239,.12);
@@ -49,29 +45,29 @@ body {
     transition: box-shadow 0.3s, background 0.3s;
 }
 #mainNav.scrolled {
-    background: rgba(255,255,255,0.97);
+    background: rgba(255,255,255,0.98);
     box-shadow: 0 4px 24px rgba(11,46,126,.12);
 }
 #mainNav .container-fluid { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
 .navbar-brand {
     font-family: 'Crimson Pro', serif;
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: 1.4rem;
+    font-weight: 700;
     color: var(--primary) !important;
     padding: 1rem 0;
     letter-spacing: 0.02em;
 }
 .nav-link {
-    color: var(--text-mid) !important;
-    font-size: 0.875rem;
-    font-weight: 500;
-    padding: 0.5rem 0.85rem !important;
+    color: var(--primary) !important;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.5rem 0.9rem !important;
     border-radius: 6px;
     transition: color 0.2s, background 0.2s;
     letter-spacing: 0.03em;
 }
 .nav-link:hover, .nav-link.active {
-    color: var(--primary) !important;
+    color: var(--primary-dark) !important;
     background: var(--primary-light);
 }
 
@@ -84,15 +80,11 @@ body {
     align-items: center;
     overflow: hidden;
 }
+/* 遮罩使用半透明科技蓝：保留 ahu.jpg 展示，同时叠加科技蓝暗化效果 */
 .hero-banner::before {
     content: '';
     position: absolute; inset: 0;
-    background: linear-gradient(
-        135deg,
-        rgba(6,26,69,0.88) 0%,
-        rgba(11,46,126,0.64) 52%,
-        rgba(8,145,178,0.42) 100%
-    );
+    background: rgba(6,26,69,0.38);
 }
 .hero-content {
     position: relative;
@@ -115,15 +107,16 @@ body {
     color: #fff;
     margin: 0;
     letter-spacing: 0.02em;
-    text-shadow: 0 2px 16px rgba(6,26,69,0.55);
+    text-shadow: 0 2px 10px rgba(6,26,69,0.75), 0 1px 3px rgba(6,26,69,0.85);
 }
 .hero-banner .hero-subtitle {
-    color: rgba(226,240,255,0.9);
+    color: rgba(255,255,255,0.95);
     font-size: 1rem;
     margin-top: 0.25rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    font-weight: 400;
+    font-weight: 500;
+    text-shadow: 0 1px 6px rgba(6,26,69,0.8);
 }
 
 /* ========== Hero Avatar ========== */
@@ -137,12 +130,12 @@ body {
     object-fit: cover;
     border-radius: var(--radius-sm);
     border: 4px solid #fff;
-    box-shadow: 0 10px 30px rgba(6,26,69,0.45), 0 0 0 1px rgba(56,189,248,.35);
+    box-shadow: 0 10px 30px rgba(6,26,69,0.40);
     transition: transform 0.3s, box-shadow 0.3s;
 }
 .hero-avatar img:hover {
     transform: scale(1.03);
-    box-shadow: 0 14px 36px rgba(6,26,69,0.5), 0 0 0 2px rgba(56,189,248,.6);
+    box-shadow: 0 14px 36px rgba(6,26,69,0.48), 0 0 0 2px rgba(59,130,246,.55);
 }
 
 /* ========== Page Layout ========== */
@@ -168,8 +161,8 @@ body {
     justify-content: center;
     width: 36px;
     height: 36px;
-    background: linear-gradient(135deg, #eaf2ff 0%, #d8e9ff 100%);
-    border: 1px solid rgba(21,94,239,.14);
+    background: var(--primary-light);
+    border: 1px solid rgba(21,94,239,.16);
     border-radius: 8px;
     color: var(--primary);
     font-size: 1.1rem;
@@ -193,13 +186,12 @@ body {
     text-decoration: none;
     font-weight: 500;
     padding: 0.3rem 0.75rem;
-    border: 1.5px solid rgba(21,94,239,.6);
+    border: 1.5px solid var(--primary);
     border-radius: 20px;
     transition: all 0.2s;
 }
 .section-extra a:hover {
     background: var(--primary);
-    border-color: var(--primary);
     color: #fff;
     box-shadow: 0 3px 10px rgba(21,94,239,.28);
 }
@@ -261,7 +253,7 @@ body {
     content: '';
     width: 7px;
     height: 7px;
-    background: var(--grad-accent);
+    background: var(--primary);
     border-radius: 50%;
     margin-top: 0.55rem;
     flex-shrink: 0;
@@ -316,8 +308,8 @@ body {
     font-weight: 600;
     color: var(--primary);
     background: var(--primary-light);
-    border: 1px solid rgba(21,94,239,.14);
-    padding: 0.2rem 0.55rem;
+    border: 1px solid rgba(21,94,239,.16);
+    padding: 0.2rem 0.45rem;
     border-radius: 4px;
     margin-top: 0.1rem;
     white-space: nowrap;
@@ -330,7 +322,7 @@ body {
     font-size: 0.75rem;
     color: var(--accent);
     background: var(--accent-light);
-    border: 1px solid rgba(8,145,178,.16);
+    border: 1px solid rgba(28,126,214,.20);
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
     font-weight: 600;
@@ -383,7 +375,7 @@ body {
     color: var(--primary);
     font-weight: 500;
     background: var(--primary-light);
-    border: 1px solid rgba(21,94,239,.12);
+    border: 1px solid rgba(21,94,239,.14);
     border-radius: 4px;
     padding: 0.15rem 0.4rem;
     display: inline-block;
@@ -405,8 +397,8 @@ body {
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #eaf2ff 0%, #d3e6ff 100%);
-    border: 1px solid rgba(21,94,239,.12);
+    background: var(--primary-light);
+    border: 1px solid rgba(21,94,239,.14);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -433,14 +425,14 @@ body {
     margin-right: 0.4rem;
 }
 .badge-required {
-    background: #e3edff;
-    color: #0b4bc4;
-    border: 1px solid rgba(21,94,239,.18);
+    background: var(--primary);
+    color: #fff;
+    border: 1px solid var(--primary);
 }
 .badge-elective {
     background: var(--accent-light);
-    color: #067a96;
-    border: 1px solid rgba(8,145,178,.18);
+    color: var(--accent);
+    border: 1px solid rgba(28,126,214,.20);
 }
 
 /* ========== Course Resource Tags ========== */
@@ -469,19 +461,19 @@ body {
     transform: translateY(-1px);
     box-shadow: 0 3px 10px rgba(11,46,126,.16);
 }
-/* 7种标签方案：统一为蓝青色阶，仅调整明度与冷暖 */
+/* 7种标签方案：统一为高级科技蓝阶，仅调整深浅与饱和度 */
 .res-tag-1  { background:#eaf2ff; color:#155eef; border-color:#bbd4ff; }
 .res-tag-1:hover  { background:#d6e6ff; }
-.res-tag-2  { background:#e3f8fc; color:#087ea4; border-color:#a5e6f5; }
-.res-tag-2:hover  { background:#c9f0f9; }
-.res-tag-3  { background:#e8eeff; color:#3451b2; border-color:#c0ceff; }
+.res-tag-2  { background:#e6f3ff; color:#1c7ed6; border-color:#a9d3f7; }
+.res-tag-2:hover  { background:#cfe7fc; }
+.res-tag-3  { background:#e8eeff; color:#1f4fbf; border-color:#c0ceff; }
 .res-tag-3:hover  { background:#d4deff; }
-.res-tag-4  { background:#e0f2fe; color:#0369a1; border-color:#9ad2f5; }
-.res-tag-4:hover  { background:#c5e6fc; }
-.res-tag-5  { background:#eef2ff; color:#4338ca; border-color:#c7d2fe; }
-.res-tag-5:hover  { background:#dfe5ff; }
-.res-tag-6  { background:#e6fbf7; color:#0f766e; border-color:#a7e8dd; }
-.res-tag-6:hover  { background:#cdf4ec; }
+.res-tag-4  { background:#e3f4ff; color:#0a74c9; border-color:#a5d4f7; }
+.res-tag-4:hover  { background:#c9e9fc; }
+.res-tag-5  { background:#eef3ff; color:#2b4fd8; border-color:#c3d1ff; }
+.res-tag-5:hover  { background:#dce6ff; }
+.res-tag-6  { background:#e9f6ff; color:#0b6fc4; border-color:#b0ddf8; }
+.res-tag-6:hover  { background:#d2ecfb; }
 .res-tag-7  { background:#eaf4ff; color:#0b5fa5; border-color:#b7dcfa; }
 .res-tag-7:hover  { background:#d2e9fd; }
 
@@ -513,7 +505,7 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 0.85rem 1.2rem;
-    background: var(--grad-primary);
+    background: var(--primary-dark);
     color: #fff;
 }
 .pdf-modal-title {
@@ -583,7 +575,7 @@ body {
     flex-shrink: 0;
     width: 28px;
     height: 28px;
-    background: var(--grad-accent);
+    background: var(--primary);
     color: #fff;
     border-radius: 50%;
     display: flex;
@@ -605,17 +597,108 @@ body {
 .pub-title:hover { color: var(--accent); text-decoration: underline; }
 .pub-authors { font-size: 0.87rem; color: var(--text-mid); margin-top: 0.25rem; }
 .pub-venue { font-size: 0.84rem; color: var(--text-light);  margin-top: 0.25rem; }
+/* 年份仅以纯文本形式展示，不使用 tag 样式 */
 .pub-year {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--primary);
-    background: var(--primary-light);
-    border: 1px solid rgba(21,94,239,.14);
-    padding: 0.1rem 0.45rem;
-    border-radius: 4px;
-    margin-left: 0.4rem;
-    vertical-align: middle;
+    display: inline;
+    font-size: inherit;
+    font-weight: 500;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    vertical-align: baseline;
 }
+
+/* ========== Publications Page: 左图右文论文卡片 ========== */
+/* 外层容器不再重复套卡片，由每篇论文卡片自身承载边框与阴影 */
+.pub-cards-wrap {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+.pub-cards-wrap:hover {
+    box-shadow: none;
+    border-color: transparent;
+}
+.pub-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+.pub-card-list .pub-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+    column-gap: 1.75rem;
+    align-items: center;
+    padding: 1.25rem;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.pub-card-list .pub-item:first-child { padding-top: 1.25rem; }
+.pub-card-list .pub-item:last-child { padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-light); }
+.pub-card-list .pub-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(21,94,239,.28);
+    box-shadow: var(--shadow-hover);
+}
+/* 左侧：论文配图 */
+.pub-figure {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--primary-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(11,46,126,.10);
+}
+.pub-figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+.pub-card-list .pub-item:hover .pub-figure img { transform: scale(1.03); }
+/* 序号角标：浮在配图左上角 */
+.pub-card-list .pub-num {
+    position: relative;
+    z-index: 2;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    justify-self: start;
+    margin: 0.6rem;
+    width: 30px;
+    height: 30px;
+    background: var(--primary);
+    box-shadow: 0 3px 10px rgba(6,26,69,.30), 0 0 0 2px rgba(255,255,255,.9);
+}
+/* 右侧：论文信息 —— 标题单独一栏，作者 / 期刊 / 年份合并为另一栏 */
+.pub-card-list .pub-body {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    line-height: 1.65;
+}
+.pub-card-list .pub-title {
+    display: block;
+    font-size: 0.98rem;
+}
+.pub-card-list .pub-authors { margin-top: 0; font-size: 0.88rem; }
+.pub-card-list .pub-venue { margin-top: 0; font-size: 0.84rem; }
 
 /* ========== Honors ========== */
 .honors-list { list-style: none; padding: 0; margin: 0; }
@@ -633,7 +716,7 @@ body {
     font-size: 1.2rem;
     margin-top: 0.05rem;
     flex-shrink: 0;
-    text-shadow: 0 0 10px rgba(59,130,246,.35);
+    text-shadow: 0 0 10px rgba(59,130,246,.30);
 }
 .honor-text { font-size: 0.92rem; color: var(--text-mid); line-height: 1.6; }
 
@@ -655,7 +738,7 @@ body {
     content: '';
     width: 6px;
     height: 6px;
-    background: var(--grad-accent);
+    background: var(--primary);
     border-radius: 50%;
     flex-shrink: 0;
     margin-top: 0.6rem;
@@ -664,21 +747,21 @@ body {
 
 /* ========== Footer ========== */
 .site-footer {
-    background: linear-gradient(135deg, #061a45 0%, #0b2e7e 60%, #0f4bb0 100%);
-    color: rgba(255,255,255,0.72);
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.88);
     text-align: center;
     padding: 2rem 1rem;
     font-size: 0.84rem;
     margin-top: 3rem;
-    border-top: 1px solid rgba(56,189,248,.25);
+    border-top: 1px solid rgba(255,255,255,.14);
 }
-.site-footer a { color: rgba(226,240,255,0.9); }
+.site-footer a { color: #fff; }
 
 /* ========== Divider ========== */
 .section-divider {
     height: 3px;
     width: 48px;
-    background: linear-gradient(90deg, var(--primary-dark), var(--primary) 55%, #38bdf8);
+    background: var(--primary);
     border-radius: 3px;
     margin: 0.2rem 0 1.1rem;
 }
@@ -813,7 +896,7 @@ body {
     gap: 4px;
     padding: 3px 10px;
     background: var(--primary-light);
-    border: 1px solid rgba(21,94,239,.14);
+    border: 1px solid rgba(21,94,239,.16);
     color: var(--primary);
     text-decoration: none;
     border-radius: 5px;
@@ -862,7 +945,7 @@ body {
 .ga-image-placeholder {
     width: 280px;
     height: 180px;
-    background: linear-gradient(135deg, #eaf2ff 0%, #f0f6ff 100%);
+    background: var(--primary-light);
     border-radius: var(--radius-sm);
     display: flex;
     flex-direction: column;
@@ -872,7 +955,7 @@ body {
     font-size: 0.85em;
     text-align: center;
     padding: 15px;
-    border: 1px dashed rgba(21,94,239,.25);
+    border: 1px dashed rgba(21,94,239,.28);
 }
 .ga-text {
     flex: 1;
@@ -892,7 +975,7 @@ body {
     right: 2rem;
     width: 44px;
     height: 44px;
-    background: var(--grad-accent);
+    background: var(--primary);
     color: #fff;
     border: none;
     border-radius: 50%;
@@ -911,10 +994,235 @@ body {
 }
 .back-to-top:hover {
     transform: translateY(-3px);
+    background: var(--primary-dark);
     box-shadow: 0 6px 20px rgba(21,94,239,.45);
 }
 
+/* ========== Research Directions ========== */
+.directions-lead {
+    max-width: 900px;
+    color: var(--text-mid);
+    font-size: 0.95rem;
+    line-height: 1.85;
+    margin: 0 0 1.5rem;
+}
+.directions-lead strong { color: var(--primary-dark); font-weight: 600; }
+
+.directions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.direction-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 1.75rem;
+    scroll-margin-top: 84px;
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+.direction-card:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(21,94,239,.22);
+}
+/* 图片左浮：简介文字自动环绕，文字较长时继续流到图片下方 */
+.direction-body { display: flow-root; }
+.direction-media {
+    float: left;
+    width: 31%;
+    max-width: 270px;
+    min-width: 210px;
+    margin: 0.15rem 1.6rem 1rem 0;
+    aspect-ratio: 4 / 3;
+    background: var(--primary-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(11,46,126,.08);
+}
+.direction-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.direction-intro { min-width: 0; }
+.direction-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+.direction-index {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    border: 1px solid rgba(21,94,239,.16);
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+.direction-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 0;
+    line-height: 1.25;
+}
+.direction-subtitle {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 0.12rem;
+    font-weight: 500;
+}
+.direction-intro p {
+    color: var(--text-mid);
+    font-size: 0.92rem;
+    line-height: 1.85;
+    margin: 0 0 0.65rem;
+    text-align: justify;
+}
+.direction-intro p:last-child { margin-bottom: 0; }
+/* Representative works: full-width panel below the figure and introduction */
+.direction-works {
+    clear: both;
+    margin-top: 1.5rem;
+    padding: 1.15rem 1.25rem 1.2rem;
+    background: #f5f9ff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+}
+.direction-works-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 0 0 0.65rem;
+}
+.direction-works-title i { color: var(--primary); }
+.works-list { list-style: none; margin: 0; padding: 0; }
+.works-list li {
+    position: relative;
+    padding: 0.55rem 0 0.55rem 1rem;
+    border-bottom: 1px dashed #dbe7f7;
+    line-height: 1.6;
+}
+.works-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.works-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.95rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+.work-title {
+    color: var(--primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.work-title:hover { color: var(--primary-dark); text-decoration: underline; }
+.work-meta {
+    color: var(--text-light);
+    font-size: 0.8rem;
+    margin-top: 0.15rem;
+}
+
+/* ========== Research Directions Preview (Home) ========== */
+.directions-preview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+.direction-preview-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 1px 6px rgba(11,46,126,.06);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.direction-preview-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(21,94,239,.32);
+    box-shadow: var(--shadow-hover);
+}
+.direction-preview-img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--primary-light);
+    border-bottom: 1px solid var(--border-light);
+}
+.direction-preview-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s;
+}
+.direction-preview-card:hover .direction-preview-img img { transform: scale(1.04); }
+.direction-preview-body {
+    padding: 1rem 1.1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.direction-preview-body h3 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.22rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 0 0 0.15rem;
+    line-height: 1.3;
+}
+.direction-preview-en {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+}
+.direction-preview-desc {
+    font-size: 0.83rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+    margin: 0;
+    flex: 1;
+}
+.direction-preview-more {
+    margin-top: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
 /* ========== Responsive ========== */
+/* Research Directions preview: 2 per row on medium screens */
+@media (max-width: 1024px) {
+    .directions-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 768px) {
     .hero-banner { height: 280px; }
     .hero-banner h1 { font-size: 1.8rem; }
@@ -929,9 +1237,60 @@ body {
     .ga-image { flex: 1; width: 100%; }
     .paper-header { padding: 1.25rem 1.25rem 0.75rem; }
     .graphical-abstract { padding: 1rem 1.25rem; }
+    .pub-card-list .pub-item,
+    .pub-card-list .pub-item:first-child,
+    .pub-card-list .pub-item:last-child {
+        grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+        column-gap: 1.15rem;
+        padding: 1rem;
+    }
+    .pub-card-list .pub-num { margin: 0.5rem; width: 27px; height: 27px; }
+    .pub-card-list .pub-title { font-size: 0.94rem; }
+    .pub-card-list .pub-authors { font-size: 0.85rem; }
+}
+/* 窄屏：隐藏配图，仅展示论文信息 */
+@media (max-width: 640px) {
+    .pub-card-list .pub-item,
+    .pub-card-list .pub-item:first-child,
+    .pub-card-list .pub-item:last-child {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1.1rem;
+    }
+    .pub-card-list .pub-figure { display: none; }
+    .pub-card-list .pub-body {
+        grid-column: 1;
+        grid-row: 1;
+        padding-right: 2.3rem;
+    }
+    .pub-card-list .pub-num {
+        position: absolute;
+        top: 1.05rem;
+        right: 1.05rem;
+        left: auto;
+        margin: 0;
+        width: 26px;
+        height: 26px;
+        font-size: 0.7rem;
+    }
+    .pub-card-list .pub-title { font-size: 0.93rem; }
+    /* Research Directions */
+    .direction-card { padding: 1.25rem; }
+    .direction-media {
+        float: none;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin: 0 0 1rem;
+        aspect-ratio: 16 / 9;
+    }
+    .direction-intro p { text-align: left; }
+    .direction-works { margin-top: 1.25rem; }
+    .directions-preview { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) {
     .hero-banner { height: 240px; }
     .hero-banner h1 { font-size: 1.45rem; }
     .hero-avatar img { width: 90px; height: 120px; }
+    .directions-preview { grid-template-columns: 1fr; }
+    .direction-works { padding: 1rem; }
 }
