@@ -998,22 +998,22 @@ body {
     box-shadow: 0 6px 20px rgba(21,94,239,.45);
 }
 
-/* ========== Research Directions ========== */
-.directions-lead {
+/* ========== Research Interests ========== */
+.interests-lead {
     max-width: 900px;
     color: var(--text-mid);
     font-size: 0.95rem;
     line-height: 1.85;
     margin: 0 0 1.5rem;
 }
-.directions-lead strong { color: var(--primary-dark); font-weight: 600; }
+.interests-lead strong { color: var(--primary-dark); font-weight: 600; }
 
-.directions-list {
+.interests-list {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
 }
-.direction-card {
+.interest-card {
     background: var(--bg-white);
     border: 1px solid var(--border-light);
     border-radius: var(--radius);
@@ -1022,13 +1022,13 @@ body {
     scroll-margin-top: 84px;
     transition: box-shadow 0.3s, border-color 0.3s;
 }
-.direction-card:hover {
+.interest-card:hover {
     box-shadow: var(--shadow-hover);
     border-color: rgba(21,94,239,.22);
 }
 /* 图片左浮：简介文字自动环绕，文字较长时继续流到图片下方 */
-.direction-body { display: flow-root; }
-.direction-media {
+.interest-body { display: flow-root; }
+.interest-media {
     float: left;
     width: 31%;
     max-width: 270px;
@@ -1041,20 +1041,20 @@ body {
     overflow: hidden;
     box-shadow: 0 4px 14px rgba(11,46,126,.08);
 }
-.direction-media img {
+.interest-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
-.direction-intro { min-width: 0; }
-.direction-heading {
+.interest-intro { min-width: 0; }
+.interest-heading {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 0.85rem;
 }
-.direction-index {
+.interest-index {
     flex-shrink: 0;
     width: 40px;
     height: 40px;
@@ -1069,7 +1069,7 @@ body {
     font-weight: 700;
     letter-spacing: 0.02em;
 }
-.direction-title {
+.interest-title {
     font-family: 'Crimson Pro', serif;
     font-size: 1.4rem;
     font-weight: 600;
@@ -1077,7 +1077,7 @@ body {
     margin: 0;
     line-height: 1.25;
 }
-.direction-subtitle {
+.interest-subtitle {
     font-size: 0.76rem;
     color: var(--text-light);
     letter-spacing: 0.05em;
@@ -1085,16 +1085,16 @@ body {
     margin-top: 0.12rem;
     font-weight: 500;
 }
-.direction-intro p {
+.interest-intro p {
     color: var(--text-mid);
     font-size: 0.92rem;
     line-height: 1.85;
     margin: 0 0 0.65rem;
     text-align: justify;
 }
-.direction-intro p:last-child { margin-bottom: 0; }
+.interest-intro p:last-child { margin-bottom: 0; }
 /* Representative works: full-width panel below the figure and introduction */
-.direction-works {
+.interest-works {
     clear: both;
     margin-top: 1.5rem;
     padding: 1.15rem 1.25rem 1.2rem;
@@ -1102,7 +1102,7 @@ body {
     border: 1px solid var(--border-light);
     border-radius: var(--radius-sm);
 }
-.direction-works-title {
+.interest-works-title {
     display: flex;
     align-items: center;
     gap: 0.45rem;
@@ -1112,7 +1112,7 @@ body {
     color: var(--primary-dark);
     margin: 0 0 0.65rem;
 }
-.direction-works-title i { color: var(--primary); }
+.interest-works-title i { color: var(--primary); }
 .works-list { list-style: none; margin: 0; padding: 0; }
 .works-list li {
     position: relative;
@@ -1144,13 +1144,13 @@ body {
     margin-top: 0.15rem;
 }
 
-/* ========== Research Directions Preview (Home) ========== */
-.directions-preview {
+/* ========== Research Interests Preview (Home) ========== */
+.interests-preview {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.25rem;
 }
-.direction-preview-card {
+.interest-preview-card {
     display: flex;
     flex-direction: column;
     background: var(--bg-white);
@@ -1161,32 +1161,32 @@ body {
     box-shadow: 0 1px 6px rgba(11,46,126,.06);
     transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
 }
-.direction-preview-card:hover {
+.interest-preview-card:hover {
     transform: translateY(-4px);
     border-color: rgba(21,94,239,.32);
     box-shadow: var(--shadow-hover);
 }
-.direction-preview-img {
+.interest-preview-img {
     aspect-ratio: 4 / 3;
     overflow: hidden;
     background: var(--primary-light);
     border-bottom: 1px solid var(--border-light);
 }
-.direction-preview-img img {
+.interest-preview-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
     transition: transform 0.35s;
 }
-.direction-preview-card:hover .direction-preview-img img { transform: scale(1.04); }
-.direction-preview-body {
+.interest-preview-card:hover .interest-preview-img img { transform: scale(1.04); }
+.interest-preview-body {
     padding: 1rem 1.1rem 1.15rem;
     display: flex;
     flex-direction: column;
     flex: 1;
 }
-.direction-preview-body h3 {
+.interest-preview-body h3 {
     font-family: 'Crimson Pro', serif;
     font-size: 1.22rem;
     font-weight: 600;
@@ -1194,21 +1194,21 @@ body {
     margin: 0 0 0.15rem;
     line-height: 1.3;
 }
-.direction-preview-en {
+.interest-preview-en {
     font-size: 0.72rem;
     color: var(--text-light);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     margin-bottom: 0.55rem;
 }
-.direction-preview-desc {
+.interest-preview-desc {
     font-size: 0.83rem;
     color: var(--text-mid);
     line-height: 1.65;
     margin: 0;
     flex: 1;
 }
-.direction-preview-more {
+.interest-preview-more {
     margin-top: 0.85rem;
     font-size: 0.8rem;
     font-weight: 600;
@@ -1219,9 +1219,9 @@ body {
 }
 
 /* ========== Responsive ========== */
-/* Research Directions preview: 2 per row on medium screens */
+/* Research Interests preview: 2 per row on medium screens */
 @media (max-width: 1024px) {
-    .directions-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .interests-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
     .hero-banner { height: 280px; }
@@ -1273,9 +1273,9 @@ body {
         font-size: 0.7rem;
     }
     .pub-card-list .pub-title { font-size: 0.93rem; }
-    /* Research Directions */
-    .direction-card { padding: 1.25rem; }
-    .direction-media {
+    /* Research Interests */
+    .interest-card { padding: 1.25rem; }
+    .interest-media {
         float: none;
         width: 100%;
         max-width: none;
@@ -1283,14 +1283,14 @@ body {
         margin: 0 0 1rem;
         aspect-ratio: 16 / 9;
     }
-    .direction-intro p { text-align: left; }
-    .direction-works { margin-top: 1.25rem; }
-    .directions-preview { grid-template-columns: repeat(2, 1fr); }
+    .interest-intro p { text-align: left; }
+    .interest-works { margin-top: 1.25rem; }
+    .interests-preview { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) {
     .hero-banner { height: 240px; }
     .hero-banner h1 { font-size: 1.45rem; }
     .hero-avatar img { width: 90px; height: 120px; }
-    .directions-preview { grid-template-columns: 1fr; }
-    .direction-works { padding: 1rem; }
+    .interests-preview { grid-template-columns: 1fr; }
+    .interest-works { padding: 1rem; }
 }
