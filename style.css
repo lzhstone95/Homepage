@@ -1219,9 +1219,12 @@ body {
 }
 
 /* ========== Responsive ========== */
-/* Research Interests preview: 2 per row on medium screens */
-@media (max-width: 1024px) {
+/* Research Interests preview: 4 in a row on desktop; wraps on smaller screens */
+@media (max-width: 900px) {
     .interests-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .interests-preview { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
     .hero-banner { height: 280px; }
@@ -1285,12 +1288,10 @@ body {
     }
     .interest-intro p { text-align: left; }
     .interest-works { margin-top: 1.25rem; }
-    .interests-preview { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) {
     .hero-banner { height: 240px; }
     .hero-banner h1 { font-size: 1.45rem; }
     .hero-avatar img { width: 90px; height: 120px; }
-    .interests-preview { grid-template-columns: 1fr; }
     .interest-works { padding: 1rem; }
 }
