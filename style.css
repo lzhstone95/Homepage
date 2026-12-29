@@ -825,18 +825,6 @@ body {
 .paper-modal-meta-authors strong { color: var(--primary-dark); }
 .paper-modal-meta-venue { color: var(--text-light); }
 .paper-modal-meta-sep { color: var(--border-mid, #b8c7e6); padding: 0 0.15rem; }
-.paper-modal-keywords {
-    margin-top: 0.7rem;
-    font-size: 0.84rem;
-    color: var(--text-mid);
-    line-height: 1.65;
-}
-.paper-modal-keywords-label {
-    font-weight: 600;
-    color: var(--primary-dark);
-}
-.paper-modal-keywords[hidden],
-.paper-modal-subtitle[hidden] { display: none !important; }
 /* 中部：摘要（居中展示，文本两端对齐） */
 .paper-modal-abstract {
     max-width: 760px;
