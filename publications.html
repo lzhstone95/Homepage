@@ -659,9 +659,6 @@
                         <h3 class="paper-modal-title" id="paperModalTitle"></h3>
                         <div class="paper-modal-subtitle" id="paperModalSubtitle" hidden></div>
                         <div class="paper-modal-meta" id="paperModalMeta"></div>
-                        <a class="paper-modal-link" id="paperModalLink" href="#" target="_blank" rel="noopener">
-                            <i class="bi bi-box-arrow-up-right"></i> View Publisher Page
-                        </a>
                     </div>
                 </div>
 
@@ -753,7 +750,6 @@
                 title: document.getElementById('paperModalTitle'),
                 subtitle: document.getElementById('paperModalSubtitle'),
                 meta: document.getElementById('paperModalMeta'),
-                link: document.getElementById('paperModalLink'),
                 abstract: document.getElementById('paperModalAbstract'),
                 panelPdf: document.getElementById('paperPanelPdf')
             };
@@ -781,69 +777,42 @@
                 return href;
             }
 
-            // 文件名 key 推导：{作者姓小写}{年份}{标题首词小写}（如 li2021building / li2021improved）
-            // 作者姓优先取页面中 <strong> 标注的作者，兼容第一作者命名
-            function lastNameOf(name) {
-                return String(name || '')
-                    .replace(/\*+/g, '')
-                    .trim()
-                    .split(/\s+/)
-                    .pop()
-                    .toLowerCase()
-                    .replace(/[^a-z]/g, '');
-            }
+            // files 目录下文件名清单（文件名第一个数值即论文序号）
+            const FILE_NAMES = [
+                '1-li2021building', '2-li2021improved', '3-li2022connection', '4-li2022cluster',
+                '5-li2023entanglement', '6-li2023swapping', '7-li2024connectionless', '8-li2024efficient',
+                '9-li2024redp', '10-li2024QCSKDF', '11-li2024security', '12-li2024routing',
+                '13-li2024distributed', '14-li2025drmetp', '15-li2025faireas', '16-li2025narrowgap',
+                '17-li2025demand', '18-li2025user', '19-li2025efficient', '20-li2025asynchronous',
+                '21-li2025integration', '22-li2025ipseq', '23-li2025decentralized', '24-li2025swappingboost',
+                '25-li2026distributed', '26-li2026review', '27-li2026quiks', '28-li2026quantum',
+                '29-li2026mixed', '30-li2026qtag', '31-li2026generated', '32-li2026tree', '33-li2026dualguard'
+            ];
 
-            // 标题首词：跳过 A/An/The 等冠词
-            function significantWord(title) {
-                const words = String(title || '').split(/[^A-Za-z0-9]+/).filter(Boolean);
-                for (var i = 0; i < words.length; i++) {
-                    if (!/^(a|an|the)$/i.test(words[i])) return words[i].toLowerCase();
+            // 仅按序号（文件名第一个数值）定位文件，无需解析作者名/标题
+            function fileUrlByNum(num, ext) {
+                if (!num) return '';
+                for (var i = 0; i < FILE_NAMES.length; i++) {
+                    if (FILE_NAMES[i].split('-')[0] === String(num)) {
+                        return PDF_BASE + FILE_NAMES[i] + '.' + ext;
+                    }
                 }
-                return words[0] ? words[0].toLowerCase() : '';
+                return '';
             }
 
-            function paperKeys(p) {
-                const year = String(p.year || '').slice(0, 4);
-                const word = significantWord(p.title);
-                const keys = [];
-                const owner = lastNameOf(p.ownerName);
-                const first = lastNameOf(String(p.authorsText || '')
-                    .replace(/\s+and\s+/gi, ', ')
-                    .split(',')[0]);
-                if (owner && year && word) keys.push(owner + year + word);
-                if (first && year && word && first !== owner) keys.push(first + year + word);
-                return keys;
-            }
-
-            // 候选文件名列表：按论文序号在 static/assets/pdf/ 下查找
-            function fileCandidates(p, ext) {
-                const list = [];
-                if (!p.num) return list;
-                const word = significantWord(p.title);
-                paperKeys(p).forEach(function (k) {
-                    list.push(PDF_BASE + p.num + '-' + k + '.' + ext);
-                });
-                if (word) list.push(PDF_BASE + p.num + '-' + word + '.' + ext);
-                list.push(PDF_BASE + p.num + '.' + ext);
-                return list;
-            }
-
-            // 并发尝试候选文件，按优先级返回第一个可访问的结果
-            function fetchFirst(urls, asText) {
-                return Promise.all(urls.map(function (url) {
-                    return fetch(url, { method: asText ? 'GET' : 'HEAD', cache: 'no-cache' })
-                        .then(function (r) {
-                            if (!r.ok) return null;
-                            if (!asText) return { url: url };
-                            return r.text().then(function (t) {
-                                return t.trim() ? { url: url, text: t.trim() } : null;
-                            });
-                        })
-                        .catch(function () { return null; });
-                })).then(function (hits) {
-                    for (var i = 0; i < hits.length; i++) if (hits[i]) return hits[i];
-                    return null;
-                });
+            // 读取本地文件：按序号定位，失败返回 null
+            function fetchByNum(num, ext, asText) {
+                const url = fileUrlByNum(num, ext);
+                if (!url) return Promise.resolve(null);
+                return fetch(url, { cache: 'no-cache' })
+                    .then(function (r) {
+                        if (!r.ok) return null;
+                        if (!asText) return { url: url };
+                        return r.text().then(function (t) {
+                            return t.trim() ? { url: url, text: t.trim() } : null;
+                        });
+                    })
+                    .catch(function () { return null; });
             }
 
             function readPaper(item) {
@@ -956,27 +925,20 @@
                 }
                 el.meta.innerHTML = metaHtml;
 
-                if (p.href && p.href !== '#') {
-                    el.link.href = p.href;
-                    el.link.hidden = false;
-                } else {
-                    el.link.hidden = true;
-                }
-
-                // Abstract：data-abstract 优先，否则按序号读取 static/assets/pdf/ 下的 txt
-                // PDF：data-pdf 优先，否则按序号读取文件夹下的 pdf，最后回退出版社链接
+                // Abstract：data-abstract 优先，否则按序号读取 files 目录下的 txt
+                // PDF：data-pdf 优先，否则按序号读取 files 目录下的 pdf，最后回退出版社链接
                 const seq = ++openSeq;
                 el.abstract.innerHTML = '<p class="is-empty">Loading abstract...</p>';
                 el.panelPdf.innerHTML = '';
 
                 const absResolve = p.abstract
                     ? Promise.resolve(p.abstract)
-                    : fetchFirst(fileCandidates(p, 'txt'), true).then(function (hit) {
+                    : fetchByNum(p.num, 'txt', true).then(function (hit) {
                         return hit ? hit.text : '';
                     });
                 const pdfResolve = p.pdf
                     ? Promise.resolve(p.pdf)
-                    : fetchFirst(fileCandidates(p, 'pdf'), false).then(function (hit) {
+                    : fetchByNum(p.num, 'pdf', false).then(function (hit) {
                         return hit ? hit.url : derivePdfUrl(p.href);
                       });
 
