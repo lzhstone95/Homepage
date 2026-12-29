@@ -659,6 +659,7 @@
                         <h3 class="paper-modal-title" id="paperModalTitle"></h3>
                         <div class="paper-modal-subtitle" id="paperModalSubtitle" hidden></div>
                         <div class="paper-modal-meta" id="paperModalMeta"></div>
+                        <div class="paper-modal-keywords" id="paperModalKeywords"></div>
                     </div>
                 </div>
 
@@ -750,6 +751,7 @@
                 title: document.getElementById('paperModalTitle'),
                 subtitle: document.getElementById('paperModalSubtitle'),
                 meta: document.getElementById('paperModalMeta'),
+                keywords: document.getElementById('paperModalKeywords'),
                 abstract: document.getElementById('paperModalAbstract'),
                 panelPdf: document.getElementById('paperPanelPdf')
             };
@@ -798,6 +800,42 @@
                 }
                 return '';
             }
+
+            // 关键词来源：files 目录下的 Key-Words.txt，每行格式「序号;关键词1;关键词2;...」
+            // 首次加载时解析一次，缓存为 { 序号: 关键词数组 }
+            const KEYWORDS_FILE = PDF_BASE + 'Key-Words.txt';
+            let keywordsMap = null;
+            function loadKeywords() {
+                if (keywordsMap) return Promise.resolve(keywordsMap);
+                return fetch(KEYWORDS_FILE, { cache: 'no-cache' })
+                    .then(function (r) {
+                        if (!r.ok) throw new Error('keywords file not found');
+                        return r.text();
+                    })
+                    .then(function (text) {
+                        const map = {};
+                        text.split(/\r?\n/).forEach(function (line) {
+                            line = line.trim();
+                            if (!line) return;
+                            const parts = line.split(';').map(function (s) { return s.trim(); });
+                            const num = parts[0];
+                            const words = parts.slice(1).filter(Boolean);
+                            if (num && words.length) map[num] = words;
+                        });
+                        keywordsMap = map;
+                        return map;
+                    })
+                    .catch(function () {
+                        keywordsMap = {};
+                        return keywordsMap;
+                    });
+            }
+
+            // 每个关键词首字母大写
+            function capitalizeWord(w) {
+                return w ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+            }
+
             function fetchByNum(num, ext, asText) {
                 const url = fileUrlByNum(num, ext);
                 if (!url) return Promise.resolve(null);
@@ -922,8 +960,23 @@
                 }
                 el.meta.innerHTML = metaHtml;
 
-
                 const seq = ++openSeq;
+
+                // Keywords：从 Key-Words.txt 按序号读取，每个关键词首字母大写，用分号隔开
+                const numKey = String(p.num);
+                el.keywords.innerHTML = '';
+                el.keywords.hidden = true;
+                loadKeywords().then(function (map) {
+                    if (seq !== openSeq) return;
+                    const words = map[numKey] || [];
+                    if (words.length) {
+                        const formatted = words.map(capitalizeWord).join('; ');
+                        el.keywords.innerHTML = '<span class="paper-modal-keywords-label">Keywords</span> ' +
+                            escapeHtml(formatted);
+                        el.keywords.hidden = false;
+                    }
+                });
+
                 el.abstract.innerHTML = '<p class="is-empty">Loading abstract...</p>';
                 el.panelPdf.innerHTML = '';
 
