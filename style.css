@@ -816,19 +816,15 @@ body {
     color: var(--text-light);
     line-height: 1.6;
 }
-.paper-modal-authors {
+.paper-modal-meta {
     margin-top: 0.6rem;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     color: var(--text-mid);
-    line-height: 1.6;
+    line-height: 1.65;
 }
-.paper-modal-authors strong { color: var(--primary-dark); }
-.paper-modal-venue {
-    margin-top: 0.35rem;
-    font-size: 0.82rem;
-    color: var(--text-light);
-    line-height: 1.6;
-}
+.paper-modal-meta-authors strong { color: var(--primary-dark); }
+.paper-modal-meta-venue { color: var(--text-light); }
+.paper-modal-meta-sep { color: var(--border-mid, #b8c7e6); padding: 0 0.15rem; }
 .paper-modal-link {
     display: inline-flex;
     align-items: center;
@@ -873,37 +869,7 @@ body {
     color: var(--text-light);
     font-style: italic;
 }
-/* 底部：PDF / BibTeX / Code 标签 */
-.paper-modal-tabs {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 1.4rem;
-}
-.paper-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.42rem 1.05rem;
-    border-radius: 999px;
-    border: 1px solid rgba(21,94,239,.25);
-    background: var(--primary-light);
-    color: var(--primary);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
-}
-.paper-tab:hover { background: #dbe9ff; }
-.paper-tab.active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-    box-shadow: 0 4px 14px rgba(21,94,239,.28);
-}
-.paper-tab:focus-visible { outline: 2px solid var(--primary-dark); outline-offset: 2px; }
+/* 底部：Open PDF */
 .paper-modal-panels {
     margin-top: 0.9rem;
     border: 1px solid var(--border-light);
@@ -926,24 +892,11 @@ body {
 .paper-pdf-empty {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 0.9rem;
 }
-.paper-pdf-hint {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.86rem;
-    color: var(--text-mid);
-    line-height: 1.6;
-}
-.paper-pdf-hint i {
-    font-size: 1.9rem;
-    color: var(--primary);
-    flex-shrink: 0;
-}
-.paper-pdf-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.paper-pdf-actions { display: flex; align-items: center; justify-content: center; gap: 0.55rem; flex-wrap: wrap; width: 100%; }
 .paper-btn {
     display: inline-flex;
     align-items: center;
@@ -966,38 +919,6 @@ body {
     border-color: rgba(21,94,239,.3);
 }
 .paper-btn.ghost:hover { background: var(--primary-light); color: var(--primary-dark); border-color: rgba(21,94,239,.3); }
-/* BibTeX 面板 */
-.paper-bibtex-head {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 0.5rem;
-}
-.paper-bibtex-head .paper-btn { padding: 0.32rem 0.8rem; font-size: 0.76rem; }
-.paper-panel-bibtex pre {
-    margin: 0;
-    padding: 0.9rem 1rem;
-    background: #fff;
-    border: 1px solid var(--border-light);
-    border-radius: 6px;
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-    font-size: 0.78rem;
-    line-height: 1.65;
-    color: var(--text-dark);
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    overflow-x: auto;
-}
-/* Code 面板 */
-.paper-code-empty {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.86rem;
-    color: var(--text-light);
-    line-height: 1.6;
-}
-.paper-code-empty i { font-size: 1.1rem; color: var(--primary); }
-.paper-code-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
 /* ========== Honors ========== */
 .honors-list { list-style: none; padding: 0; margin: 0; }

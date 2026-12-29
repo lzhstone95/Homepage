@@ -658,8 +658,7 @@
                     <div class="paper-modal-info">
                         <h3 class="paper-modal-title" id="paperModalTitle"></h3>
                         <div class="paper-modal-subtitle" id="paperModalSubtitle" hidden></div>
-                        <div class="paper-modal-authors" id="paperModalAuthors"></div>
-                        <div class="paper-modal-venue" id="paperModalVenue"></div>
+                        <div class="paper-modal-meta" id="paperModalMeta"></div>
                         <a class="paper-modal-link" id="paperModalLink" href="#" target="_blank" rel="noopener">
                             <i class="bi bi-box-arrow-up-right"></i> View Publisher Page
                         </a>
@@ -672,30 +671,9 @@
                     <p id="paperModalAbstract"></p>
                 </div>
 
-                <!-- PDF / BibTeX / Code tags -->
-                <div class="paper-modal-tabs" role="tablist" aria-label="Paper resources">
-                    <button class="paper-tab active" type="button" role="tab" data-paper-tab="pdf" aria-selected="true">
-                        <i class="bi bi-file-earmark-pdf"></i>PDF
-                    </button>
-                    <button class="paper-tab" type="button" role="tab" data-paper-tab="bibtex" aria-selected="false">
-                        <i class="bi bi-quote"></i>BibTeX
-                    </button>
-                    <button class="paper-tab" type="button" role="tab" data-paper-tab="code" aria-selected="false">
-                        <i class="bi bi-code-slash"></i>Code
-                    </button>
-                </div>
-
+                <!-- Open PDF -->
                 <div class="paper-modal-panels">
-                    <div class="paper-panel paper-panel-pdf active" id="paperPanelPdf" role="tabpanel"></div>
-                    <div class="paper-panel paper-panel-bibtex" id="paperPanelBibtex" role="tabpanel">
-                        <div class="paper-bibtex-head">
-                            <button class="paper-btn ghost" type="button" id="paperBibtexCopy">
-                                <i class="bi bi-clipboard"></i>Copy BibTeX
-                            </button>
-                        </div>
-                        <pre id="paperBibtexText"></pre>
-                    </div>
-                    <div class="paper-panel paper-panel-code" id="paperPanelCode" role="tabpanel"></div>
+                    <div class="paper-panel paper-panel-pdf active" id="paperPanelPdf"></div>
                 </div>
             </div>
         </div>
@@ -774,26 +752,13 @@
                 img: document.getElementById('paperModalImg'),
                 title: document.getElementById('paperModalTitle'),
                 subtitle: document.getElementById('paperModalSubtitle'),
-                authors: document.getElementById('paperModalAuthors'),
-                venue: document.getElementById('paperModalVenue'),
+                meta: document.getElementById('paperModalMeta'),
                 link: document.getElementById('paperModalLink'),
                 abstract: document.getElementById('paperModalAbstract'),
-                panelPdf: document.getElementById('paperPanelPdf'),
-                panelBibtex: document.getElementById('paperPanelBibtex'),
-                panelCode: document.getElementById('paperPanelCode'),
-                bibtex: document.getElementById('paperBibtexText'),
-                copyBtn: document.getElementById('paperBibtexCopy')
-            };
-            const tabs = Array.from(overlay.querySelectorAll('.paper-tab'));
-            const panels = {
-                pdf: el.panelPdf,
-                bibtex: el.panelBibtex,
-                code: el.panelCode
+                panelPdf: document.getElementById('paperPanelPdf')
             };
 
             let lastFocused = null;
-            let currentBibtex = '';
-            let copyTimer = null;
 
             function cleanText(html) {
                 const d = document.createElement('div');
@@ -805,87 +770,6 @@
                 return String(str).replace(/[&<>"]/g, function (c) {
                     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
                 });
-            }
-
-            function parseAuthors(text) {
-                return String(text || '')
-                    .replace(/\*+/g, '')
-                    .replace(/\s+and\s+/gi, ', ')
-                    .split(',')
-                    .map(function (s) { return s.replace(/[.;]+$/, '').trim(); })
-                    .filter(Boolean)
-                    .map(function (name) {
-                        const tokens = name.split(/\s+/);
-                        const last = tokens.pop();
-                        return { last: last, first: tokens.join(' ') };
-                    });
-            }
-
-            function parseVenue(venueText) {
-                const info = { type: 'article', journal: '', volume: '', number: '', pages: '', address: '', note: '' };
-                let v = String(venueText || '').replace(/\s+/g, ' ').trim().replace(/[.,;]+$/, '');
-                if (/submitted to|under review/i.test(v)) info.type = 'misc';
-                if (/early access/i.test(v)) info.note = 'Early Access';
-
-                const segs = v.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-                if (segs.length) {
-                    info.journal = segs[0].replace(/^submitted to\s+/i, '').trim();
-                }
-                for (let i = 1; i < segs.length; i++) {
-                    const seg = segs[i];
-                    let m;
-                    if ((m = seg.match(/^vol\.?\s*([\w]+)/i))) info.volume = m[1];
-                    else if ((m = seg.match(/^no\.?\s*([\w]+)/i))) info.number = m[1];
-                    else if ((m = seg.match(/^pp\.?\s*([\w\u2013\-]+)/i))) info.pages = m[1];
-                    else if (/early access/i.test(seg) || /under review/i.test(seg)) continue;
-                    else if (/Japan|USA|Canada|China|Emirates|Korea|Italy|Germany|France|Australia|Spain|Singapore|UK/i.test(seg)) info.address = seg;
-                    else if (/^\d+$/.test(seg) && !info.pages) info.pages = seg;
-                }
-
-                if (/conference|symposium|workshop|INFOCOM|IWCMC|ICNC|QCNC|\bICC\b|ICCC/i.test(info.journal)) {
-                    info.type = 'inproceedings';
-                }
-                return info;
-            }
-
-            function bibtexEscape(str) {
-                return String(str || '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
-            }
-
-            function buildBibtex(p) {
-                const v = parseVenue(p.venueText);
-                const authors = parseAuthors(p.authorsText);
-                const firstLast = authors.length ? authors[0].last : 'paper';
-                const titleWord = (p.title.match(/[A-Za-z0-9]+/) || ['paper'])[0].toLowerCase().slice(0, 12);
-                const key = (firstLast + p.year + titleWord).replace(/[^A-Za-z0-9]/g, '').toLowerCase();
-
-                const type = v.type;
-                const fields = [];
-                fields.push(['title', p.title]);
-                if (authors.length) {
-                    fields.push(['author', authors.map(function (a) {
-                        return a.first ? (a.last + ', ' + a.first) : a.last;
-                    }).join(' and ')]);
-                }
-                if (type === 'inproceedings') {
-                    fields.push(['booktitle', v.journal]);
-                } else if (type === 'article') {
-                    fields.push(['journal', v.journal]);
-                } else {
-                    fields.push(['howpublished', v.journal]);
-                }
-                if (v.volume) fields.push(['volume', v.volume]);
-                if (v.number) fields.push(['number', v.number]);
-                if (v.pages) fields.push(['pages', v.pages]);
-                if (v.address) fields.push(['address', v.address]);
-                fields.push(['year', p.year]);
-                if (v.note) fields.push(['note', v.note]);
-
-                const width = fields.reduce(function (max, f) { return Math.max(max, f[0].length); }, 0);
-                const lines = fields.map(function (f) {
-                    return '  ' + (f[0] + ' '.repeat(width - f[0].length)) + ' = {' + bibtexEscape(f[1]) + '}';
-                });
-                return '@' + type + '{' + key + ',\n' + lines.join(',\n') + '\n}';
             }
 
             function derivePdfUrl(href) {
@@ -930,8 +814,7 @@
                     href: titleLink ? (titleLink.getAttribute('href') || '') : '',
                     img: img ? img.getAttribute('src') : '',
                     abstract: (item.dataset.abstract || '').trim(),
-                    pdf: (item.dataset.pdf || '').trim(),
-                    code: (item.dataset.code || '').trim()
+                    pdf: (item.dataset.pdf || '').trim()
                 };
             }
 
@@ -939,8 +822,10 @@
                 if (!pdfUrl) {
                     el.panelPdf.innerHTML =
                         '<div class="paper-pdf-empty">' +
-                            '<div class="paper-pdf-hint"><i class="bi bi-file-earmark-pdf"></i>' +
-                            '<span>No public PDF link is available for this paper yet.</span></div>' +
+                            '<div class="paper-pdf-actions">' +
+                                '<a class="paper-btn" href="#" target="_blank" rel="noopener">' +
+                                    '<i class="bi bi-file-earmark-pdf"></i>Open PDF</a>' +
+                            '</div>' +
                         '</div>';
                     return;
                 }
@@ -949,59 +834,20 @@
                     el.panelPdf.innerHTML =
                         '<iframe src="' + escapeHtml(pdfUrl) + '#view=FitH" title="PDF preview" loading="lazy"></iframe>' +
                         '<div class="paper-pdf-empty" style="margin-top:.7rem;">' +
-                            '<div class="paper-pdf-hint"><i class="bi bi-file-earmark-pdf"></i>' +
-                            '<span>PDF preview</span></div>' +
                             '<div class="paper-pdf-actions">' +
-                                '<a class="paper-btn ghost" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener">' +
-                                    '<i class="bi bi-box-arrow-up-right"></i>Open in new tab</a>' +
+                                '<a class="paper-btn" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener">' +
+                                    '<i class="bi bi-box-arrow-up-right"></i>Open PDF</a>' +
                             '</div>' +
                         '</div>';
                 } else {
-                    const isPdf = /stamp\.jsp|arxiv\.org\/pdf|\.pdf(\?|$)/i.test(pdfUrl);
                     el.panelPdf.innerHTML =
                         '<div class="paper-pdf-empty">' +
-                            '<div class="paper-pdf-hint"><i class="bi bi-file-earmark-pdf"></i>' +
-                            '<span>The full text is hosted by the publisher. Click the button to open the ' +
-                            (isPdf ? 'PDF' : 'publisher page') + ' in a new tab.</span></div>' +
                             '<div class="paper-pdf-actions">' +
                                 '<a class="paper-btn" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener">' +
-                                    '<i class="bi bi-file-earmark-pdf"></i>' + (isPdf ? 'Open PDF' : 'Open Publisher Page') + '</a>' +
+                                    '<i class="bi bi-file-earmark-pdf"></i>Open PDF</a>' +
                             '</div>' +
                         '</div>';
                 }
-            }
-
-            function renderCodePanel(p) {
-                if (!p.code) {
-                    el.panelCode.innerHTML =
-                        '<div class="paper-code-empty"><i class="bi bi-code-slash"></i>' +
-                        '<span>Code and datasets for this paper are not publicly available yet.</span></div>';
-                    return;
-                }
-                const entries = p.code.split(/[\s,]+/).filter(Boolean);
-                const links = entries.map(function (entry, i) {
-                    let label = 'Code' + (entries.length > 1 ? ' ' + (i + 1) : '');
-                    let url = entry;
-                    const bar = entry.indexOf('|');
-                    if (bar > 0) {
-                        label = entry.slice(0, bar);
-                        url = entry.slice(bar + 1);
-                    }
-                    return '<a class="paper-btn" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' +
-                        '<i class="bi bi-github"></i>' + escapeHtml(label) + '</a>';
-                }).join('');
-                el.panelCode.innerHTML = '<div class="paper-code-links">' + links + '</div>';
-            }
-
-            function setTab(name) {
-                tabs.forEach(function (tab) {
-                    const active = tab.getAttribute('data-paper-tab') === name;
-                    tab.classList.toggle('active', active);
-                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
-                });
-                Object.keys(panels).forEach(function (key) {
-                    panels[key].classList.toggle('active', key === name);
-                });
             }
 
             function openPaperModal(item) {
@@ -1019,8 +865,17 @@
                     el.subtitle.hidden = true;
                 }
 
-                el.authors.innerHTML = p.authorsHtml;
-                el.venue.innerHTML = p.venueHtml + (p.year ? (p.venueText ? ', ' : '') + p.year : '');
+                // Merge authors and venue into a single line
+                let metaHtml = '';
+                if (p.authorsText) {
+                    metaHtml += '<span class="paper-modal-meta-authors">' + p.authorsHtml + '</span>';
+                }
+                if (p.venueText) {
+                    if (metaHtml) metaHtml += '<span class="paper-modal-meta-sep"> &middot; </span>';
+                    metaHtml += '<span class="paper-modal-meta-venue">' + p.venueHtml +
+                        (p.year ? (p.venueText ? ', ' : '') + p.year : '') + '</span>';
+                }
+                el.meta.innerHTML = metaHtml;
 
                 if (p.href && p.href !== '#') {
                     el.link.href = p.href;
@@ -1039,15 +894,6 @@
 
                 const pdfUrl = p.pdf || derivePdfUrl(p.href);
                 renderPdfPanel(p, pdfUrl);
-                renderCodePanel(p);
-                currentBibtex = buildBibtex(p);
-                el.bibtex.textContent = currentBibtex;
-
-                // reset copy button state
-                if (copyTimer) { clearTimeout(copyTimer); copyTimer = null; }
-                el.copyBtn.innerHTML = '<i class="bi bi-clipboard"></i>Copy BibTeX';
-
-                setTab('pdf');
 
                 overlay.classList.add('active');
                 overlay.setAttribute('aria-hidden', 'false');
@@ -1079,43 +925,6 @@
                         openPaperModal(item);
                     }
                 });
-            });
-
-            // Tabs
-            tabs.forEach(function (tab, idx) {
-                tab.addEventListener('click', function () {
-                    setTab(tab.getAttribute('data-paper-tab'));
-                });
-                tab.addEventListener('keydown', function (e) {
-                    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-                    e.preventDefault();
-                    const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-                    next.focus();
-                    setTab(next.getAttribute('data-paper-tab'));
-                });
-            });
-
-            // Copy BibTeX
-            el.copyBtn.addEventListener('click', function () {
-                const done = function () {
-                    el.copyBtn.innerHTML = '<i class="bi bi-check2"></i>Copied!';
-                    if (copyTimer) clearTimeout(copyTimer);
-                    copyTimer = setTimeout(function () {
-                        el.copyBtn.innerHTML = '<i class="bi bi-clipboard"></i>Copy BibTeX';
-                    }, 1800);
-                };
-                if (navigator.clipboard && window.isSecureContext) {
-                    navigator.clipboard.writeText(currentBibtex).then(done).catch(function () {});
-                } else {
-                    const ta = document.createElement('textarea');
-                    ta.value = currentBibtex;
-                    ta.style.position = 'fixed';
-                    ta.style.opacity = '0';
-                    document.body.appendChild(ta);
-                    ta.select();
-                    try { document.execCommand('copy'); done(); } catch (err) {}
-                    ta.remove();
-                }
             });
 
             // Close interactions
