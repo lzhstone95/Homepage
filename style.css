@@ -875,8 +875,7 @@ body {
     border: 1px solid var(--border-light);
     border-radius: var(--radius-sm);
     background: #f7faff;
-    padding: 1rem 1.1rem;
-    min-height: 120px;
+    padding: 0.55rem 1.1rem;
 }
 .paper-panel { display: none; }
 .paper-panel.active { display: block; }
@@ -892,11 +891,24 @@ body {
 .paper-pdf-empty {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     flex-wrap: wrap;
     gap: 0.9rem;
 }
-.paper-pdf-actions { display: flex; align-items: center; justify-content: center; gap: 0.55rem; flex-wrap: wrap; width: 100%; }
+.paper-pdf-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.86rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+}
+.paper-pdf-hint i {
+    font-size: 1.75rem;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+.paper-pdf-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
 .paper-btn {
     display: inline-flex;
     align-items: center;
@@ -1535,5 +1547,5 @@ body {
     }
     .paper-modal-close { top: 0.6rem; right: 0.6rem; }
     .paper-panel-pdf iframe { height: 300px; }
-    .paper-modal-panels { padding: 0.85rem 0.9rem; }
+    .paper-modal-panels { padding: 0.55rem 0.9rem; }
 }

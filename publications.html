@@ -822,6 +822,8 @@
                 if (!pdfUrl) {
                     el.panelPdf.innerHTML =
                         '<div class="paper-pdf-empty">' +
+                            '<div class="paper-pdf-hint"><i class="bi bi-file-earmark-pdf"></i>' +
+                            '<span>No public PDF link is available for this paper yet.</span></div>' +
                             '<div class="paper-pdf-actions">' +
                                 '<a class="paper-btn" href="#" target="_blank" rel="noopener">' +
                                     '<i class="bi bi-file-earmark-pdf"></i>Open PDF</a>' +
@@ -834,6 +836,8 @@
                     el.panelPdf.innerHTML =
                         '<iframe src="' + escapeHtml(pdfUrl) + '#view=FitH" title="PDF preview" loading="lazy"></iframe>' +
                         '<div class="paper-pdf-empty" style="margin-top:.7rem;">' +
+                            '<div class="paper-pdf-hint"><i class="bi bi-file-earmark-pdf"></i>' +
+                            '<span>PDF preview</span></div>' +
                             '<div class="paper-pdf-actions">' +
                                 '<a class="paper-btn" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener">' +
                                     '<i class="bi bi-box-arrow-up-right"></i>Open PDF</a>' +
@@ -842,6 +846,8 @@
                 } else {
                     el.panelPdf.innerHTML =
                         '<div class="paper-pdf-empty">' +
+                            '<div class="paper-pdf-hint"><i class="bi bi-file-earmark-pdf"></i>' +
+                            '<span>The full text is hosted by the publisher. Click the button to open the PDF in a new tab.</span></div>' +
                             '<div class="paper-pdf-actions">' +
                                 '<a class="paper-btn" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener">' +
                                     '<i class="bi bi-file-earmark-pdf"></i>Open PDF</a>' +
