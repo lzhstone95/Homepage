@@ -789,7 +789,6 @@
                 '29-li2026mixed', '30-li2026qtag', '31-li2026generated', '32-li2026tree', '33-li2026dualguard'
             ];
 
-            // 仅按序号（文件名第一个数值）定位文件，无需解析作者名/标题
             function fileUrlByNum(num, ext) {
                 if (!num) return '';
                 for (var i = 0; i < FILE_NAMES.length; i++) {
@@ -799,8 +798,6 @@
                 }
                 return '';
             }
-
-            // 读取本地文件：按序号定位，失败返回 null
             function fetchByNum(num, ext, asText) {
                 const url = fileUrlByNum(num, ext);
                 if (!url) return Promise.resolve(null);
@@ -925,8 +922,7 @@
                 }
                 el.meta.innerHTML = metaHtml;
 
-                // Abstract：data-abstract 优先，否则按序号读取 files 目录下的 txt
-                // PDF：data-pdf 优先，否则按序号读取 files 目录下的 pdf，最后回退出版社链接
+
                 const seq = ++openSeq;
                 el.abstract.innerHTML = '<p class="is-empty">Loading abstract...</p>';
                 el.panelPdf.innerHTML = '';
