@@ -817,7 +817,8 @@
                         text.split(/\r?\n/).forEach(function (line) {
                             line = line.trim();
                             if (!line) return;
-                            const parts = line.split(';').map(function (s) { return s.trim(); });
+                            // 首个数字为论文标号，其后关键词之间用分号或逗号隔开
+                            const parts = line.split(/[;,]/).map(function (s) { return s.trim(); });
                             const num = parts[0];
                             const words = parts.slice(1).filter(Boolean);
                             if (num && words.length) map[num] = words;
@@ -970,7 +971,8 @@
                     if (seq !== openSeq) return;
                     const words = map[numKey] || [];
                     if (words.length) {
-                        const formatted = words.map(capitalizeWord).join('; ');
+                        // 每个关键词首字母大写，用分号隔开，末尾以英文句号结尾
+                        const formatted = words.map(capitalizeWord).join('; ') + '.';
                         el.keywords.innerHTML = '<span class="paper-modal-keywords-label">Keywords</span> ' +
                             escapeHtml(formatted);
                         el.keywords.hidden = false;

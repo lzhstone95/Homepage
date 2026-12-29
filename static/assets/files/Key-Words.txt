@@ -1,12 +1,12 @@
-1. quantum internet; entanglement swapping; quantum repeater; teleportation
+1. quantum internet; entanglement swapping; quantum repeater; teleportation.
 2.
-3. Quantum Network; Entanglement Distribution; Connection-oriented and Connectionless
-4. Quantum key distribution (QKD); Cluster-based QKD network; Master–slave structure
-5.
-6.
-7.
-8.
-9.
+3. Quantum Network; Entanglement Distribution; Connection-oriented and Connectionless.
+4. Quantum key distribution (QKD); Cluster-based QKD network; Master–slave structure.
+5. Quantum mechanics, entanglement distribution, quantum teleportation, entanglement-assisted quantum networks, network designs.
+6. Quantum networks, entanglement routing, entanglement swapping, congestion mitigation.
+7. Protocol Design, Quantum Network, Entanglement Distribution.
+8. Quantum networks, entanglement distribution, entanglement swapping, segment-based method.
+9. Entanglement distribution, protocol designing, quantum networks, resource allocation.
 10.
 11.
 12.
