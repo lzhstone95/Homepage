@@ -759,6 +759,8 @@
             };
 
             let lastFocused = null;
+            let openSeq = 0;
+            const PDF_BASE = 'static/assets/pdf/';
 
             function cleanText(html) {
                 const d = document.createElement('div');
@@ -777,6 +779,71 @@
                 const m = href.match(/ieeexplore\.ieee\.org\/(?:abstract\/)?document\/(\d+)/);
                 if (m) return 'https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=' + m[1];
                 return href;
+            }
+
+            // 文件名 key 推导：{作者姓小写}{年份}{标题首词小写}（如 li2021building / li2021improved）
+            // 作者姓优先取页面中 <strong> 标注的作者，兼容第一作者命名
+            function lastNameOf(name) {
+                return String(name || '')
+                    .replace(/\*+/g, '')
+                    .trim()
+                    .split(/\s+/)
+                    .pop()
+                    .toLowerCase()
+                    .replace(/[^a-z]/g, '');
+            }
+
+            // 标题首词：跳过 A/An/The 等冠词
+            function significantWord(title) {
+                const words = String(title || '').split(/[^A-Za-z0-9]+/).filter(Boolean);
+                for (var i = 0; i < words.length; i++) {
+                    if (!/^(a|an|the)$/i.test(words[i])) return words[i].toLowerCase();
+                }
+                return words[0] ? words[0].toLowerCase() : '';
+            }
+
+            function paperKeys(p) {
+                const year = String(p.year || '').slice(0, 4);
+                const word = significantWord(p.title);
+                const keys = [];
+                const owner = lastNameOf(p.ownerName);
+                const first = lastNameOf(String(p.authorsText || '')
+                    .replace(/\s+and\s+/gi, ', ')
+                    .split(',')[0]);
+                if (owner && year && word) keys.push(owner + year + word);
+                if (first && year && word && first !== owner) keys.push(first + year + word);
+                return keys;
+            }
+
+            // 候选文件名列表：按论文序号在 static/assets/pdf/ 下查找
+            function fileCandidates(p, ext) {
+                const list = [];
+                if (!p.num) return list;
+                const word = significantWord(p.title);
+                paperKeys(p).forEach(function (k) {
+                    list.push(PDF_BASE + p.num + '-' + k + '.' + ext);
+                });
+                if (word) list.push(PDF_BASE + p.num + '-' + word + '.' + ext);
+                list.push(PDF_BASE + p.num + '.' + ext);
+                return list;
+            }
+
+            // 并发尝试候选文件，按优先级返回第一个可访问的结果
+            function fetchFirst(urls, asText) {
+                return Promise.all(urls.map(function (url) {
+                    return fetch(url, { method: asText ? 'GET' : 'HEAD', cache: 'no-cache' })
+                        .then(function (r) {
+                            if (!r.ok) return null;
+                            if (!asText) return { url: url };
+                            return r.text().then(function (t) {
+                                return t.trim() ? { url: url, text: t.trim() } : null;
+                            });
+                        })
+                        .catch(function () { return null; });
+                })).then(function (hits) {
+                    for (var i = 0; i < hits.length; i++) if (hits[i]) return hits[i];
+                    return null;
+                });
             }
 
             function readPaper(item) {
@@ -802,10 +869,15 @@
                 const authorsHtml = authorsEl ? authorsEl.innerHTML : '';
                 const authorsText = cleanText(authorsHtml);
                 const year = yearEl ? yearEl.textContent.trim() : '';
+                const strongEl = authorsEl ? authorsEl.querySelector('strong') : null;
+                const ownerName = strongEl ? cleanText(strongEl.innerHTML) : '';
 
+                const numEl = item.querySelector('.pub-num');
                 return {
+                    num: numEl ? numEl.textContent.trim() : '',
                     title: mainTitle,
                     subtitle: subTitle,
+                    ownerName: ownerName,
                     authorsHtml: authorsHtml,
                     authorsText: authorsText,
                     venueHtml: venueHtml,
@@ -818,7 +890,18 @@
                 };
             }
 
-            function renderPdfPanel(p, pdfUrl) {
+            function renderAbstract(text) {
+                const t = String(text || '').trim();
+                if (!t) {
+                    el.abstract.innerHTML = '<p class="is-empty">Abstract will be added soon. Please refer to the publisher page for the full text.</p>';
+                    return;
+                }
+                el.abstract.innerHTML = t.split(/\n\s*\n/).map(function (para) {
+                    return '<p>' + escapeHtml(para.replace(/\s*\n\s*/g, ' ')) + '</p>';
+                }).join('');
+            }
+
+            function renderPdfPanel(pdfUrl) {
                 if (!pdfUrl) {
                     el.panelPdf.innerHTML =
                         '<div class="paper-pdf-empty">' +
@@ -832,28 +915,18 @@
                     return;
                 }
                 const isLocal = !/^https?:/i.test(pdfUrl);
-                if (isLocal) {
-                    el.panelPdf.innerHTML =
-                        '<iframe src="' + escapeHtml(pdfUrl) + '#view=FitH" title="PDF preview" loading="lazy"></iframe>' +
-                        '<div class="paper-pdf-empty" style="margin-top:.7rem;">' +
-                            '<div class="paper-pdf-hint"><i class="bi bi-file-earmark-pdf"></i>' +
-                            '<span>PDF preview</span></div>' +
-                            '<div class="paper-pdf-actions">' +
-                                '<a class="paper-btn" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener">' +
-                                    '<i class="bi bi-box-arrow-up-right"></i>Open PDF</a>' +
-                            '</div>' +
-                        '</div>';
-                } else {
-                    el.panelPdf.innerHTML =
-                        '<div class="paper-pdf-empty">' +
-                            '<div class="paper-pdf-hint"><i class="bi bi-file-earmark-pdf"></i>' +
-                            '<span>The full text is hosted by the publisher. Click the button to open the PDF in a new tab.</span></div>' +
-                            '<div class="paper-pdf-actions">' +
-                                '<a class="paper-btn" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener">' +
-                                    '<i class="bi bi-file-earmark-pdf"></i>Open PDF</a>' +
-                            '</div>' +
-                        '</div>';
-                }
+                const hint = isLocal
+                    ? 'The PDF file is stored with this website. Click the button to open the PDF in a new tab.'
+                    : 'The full text is hosted by the publisher. Click the button to open the PDF in a new tab.';
+                el.panelPdf.innerHTML =
+                    '<div class="paper-pdf-empty">' +
+                        '<div class="paper-pdf-hint"><i class="bi bi-file-earmark-pdf"></i>' +
+                        '<span>' + hint + '</span></div>' +
+                        '<div class="paper-pdf-actions">' +
+                            '<a class="paper-btn" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener">' +
+                                '<i class="bi bi-file-earmark-pdf"></i>Open PDF</a>' +
+                        '</div>' +
+                    '</div>';
             }
 
             function openPaperModal(item) {
@@ -890,16 +963,28 @@
                     el.link.hidden = true;
                 }
 
-                if (p.abstract) {
-                    el.abstract.textContent = p.abstract;
-                    el.abstract.classList.remove('is-empty');
-                } else {
-                    el.abstract.textContent = 'Abstract will be added soon. Please refer to the publisher page for the full text.';
-                    el.abstract.classList.add('is-empty');
-                }
+                // Abstract：data-abstract 优先，否则按序号读取 static/assets/pdf/ 下的 txt
+                // PDF：data-pdf 优先，否则按序号读取文件夹下的 pdf，最后回退出版社链接
+                const seq = ++openSeq;
+                el.abstract.innerHTML = '<p class="is-empty">Loading abstract...</p>';
+                el.panelPdf.innerHTML = '';
 
-                const pdfUrl = p.pdf || derivePdfUrl(p.href);
-                renderPdfPanel(p, pdfUrl);
+                const absResolve = p.abstract
+                    ? Promise.resolve(p.abstract)
+                    : fetchFirst(fileCandidates(p, 'txt'), true).then(function (hit) {
+                        return hit ? hit.text : '';
+                    });
+                const pdfResolve = p.pdf
+                    ? Promise.resolve(p.pdf)
+                    : fetchFirst(fileCandidates(p, 'pdf'), false).then(function (hit) {
+                        return hit ? hit.url : derivePdfUrl(p.href);
+                      });
+
+                Promise.all([absResolve, pdfResolve]).then(function (res) {
+                    if (seq !== openSeq) return;
+                    renderAbstract(res[0]);
+                    renderPdfPanel(res[1]);
+                });
 
                 overlay.classList.add('active');
                 overlay.setAttribute('aria-hidden', 'false');
